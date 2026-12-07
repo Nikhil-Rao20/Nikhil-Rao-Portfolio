@@ -1,0 +1,6 @@
+# Archived portfolio: keep it online but out of search results.
+# The current, official site is https://nikhil-rao20.github.io/
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"

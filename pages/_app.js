@@ -23,18 +23,23 @@ export default function App({ Component, pageProps }) {
 		}
 	}, [loading]);
 
-	const title = "Portfolio | Nikhil Rao";
+	// Archived 2024 portfolio. The current, official site is https://nikhil-rao20.github.io/.
+	// This copy stays online but is hidden from search engines (noindex + canonical
+	// to the current site) so it does not compete with it.
+	const CURRENT_SITE = "https://nikhil-rao20.github.io/";
+	const title = "Archived Portfolio (2024) | Nikhil Rao";
 	const description =
 		"Hello! I'm Nikhileswara Rao Sulake, a passionate AI Engineer and Researcher. Welcome to my portfolio";
 	const avatar =
 		"https://res.cloudinary.com/dyle3hnpw/image/upload/v1696091629/portfolio/WhatsApp_Image_2023-09-30_at_10.02.55_PM_jk44v9.jpg";
-	const url = "https://shivam-sharma-myportfolio.vercel.app/";
+	const url = "https://nikhil-rao-sulake.netlify.app/";
 
 	return (
 		<>
 			<Head>
 				<title>{title}</title>
 				<meta name="description" content={description} key="desc" />
+				<meta name="robots" content="noindex, follow" />
 				<meta
 					name="viewport"
 					content="width=device-width, initial-scale=1.0"
@@ -50,11 +55,11 @@ export default function App({ Component, pageProps }) {
 
 				<meta property="twitter:image" content={avatar} />
 				<meta property="twitter:card" content="summary_large_image" />
-				<meta name="twitter:creator" content="@Shivam_1_Sharma" />
+				<meta name="twitter:creator" content="@s_rao80798" />
 				<meta property="twitter:title" content={title} />
 				<meta property="twitter:description" content={description} />
 
-				<link rel="canonical" href={url} />
+				<link rel="canonical" href={CURRENT_SITE} />
 				<link
 					rel="apple-touch-icon"
 					sizes="180x180"
@@ -79,6 +84,12 @@ export default function App({ Component, pageProps }) {
 			</Head>
 
 			<ThemeProvider attribute="class" defaultTheme="dark">
+				<a
+					href={CURRENT_SITE}
+					style={{ position: "fixed", bottom: 12, left: 12, zIndex: 60, padding: "6px 12px", borderRadius: 999, background: "rgba(17,17,17,0.85)", color: "#fff", fontSize: 12, lineHeight: "16px", textDecoration: "none", boxShadow: "0 2px 8px rgba(0,0,0,0.3)" }}
+				>
+					Archived portfolio (2024) · Current site: nikhil-rao20.github.io
+				</a>
 				<Component {...pageProps} loading={loading} />
                 <Analytics />
 				{loading && <PreLoader />}
